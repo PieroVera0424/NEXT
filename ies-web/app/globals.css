@@ -1,0 +1,271 @@
+/* ========================= */
+/* #RESET/BASICO             */
+/* ========================= */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f4; color: #111; }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1150px, calc(100% - 32px)); margin: 0 auto; }
+
+/* ========================= */
+/* #HEADER (ESTILO ORIGINAL) */
+/* ========================= */
+.siteHeader { background: transparent; }
+
+/* #HEADER-BG: en Next SIEMPRE desde /public -> "/archivo.jpg" */
+.headerBg{
+  /* #HEADER-IMG: cambia SOLO este nombre */
+  background-image: url("/articulos-418281 (1).jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 720px;              /* #ALTURA-HEADER */
+  padding-top: 18px;
+  position: relative;
+  filter: brightness(0.98) contrast(1.08);
+}
+
+/* #HEADER-LAVADO: capa blanca encima */
+.headerBg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(255,255,255,0.65); /* #OPACIDAD-LAVADO */
+  z-index: 1;
+}
+
+/* #CONTENIDO por encima del lavado */
+.headerBg > *{ position: relative; z-index: 2; }
+
+/* #TOP: logo + titulo + search */
+.headerTop{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap: 16px;
+  padding: 18px 0 10px;
+}
+
+/* #LOGO + TITULO */
+.brandRow{ display:flex; align-items:center; gap: 14px; }
+
+/* #LOGO-BOX: TRANSPARENTE */
+.logoBox{
+  width: 90px;               /* #LOGO-TAMAÑO */
+  height: 90px;
+  background: transparent;   /* #LOGO-FONDO-TRANSPARENTE */
+  border: none;              /* #LOGO-SIN-BORDE */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logoBox img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+/* #TITULOS */
+.brandTitle2{
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  font-family: "Times New Roman", Times, serif;
+}
+.brandSub2{
+  margin-top: 6px;
+  color: #2b67c7;
+  font-size: 14px;
+}
+
+/* #SEARCH */
+.search2{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.searchText2{ font-size: 13px; }
+
+/* ========================= */
+/* #NAV (CAJA ROJA)          */
+/* ========================= */
+.navWrap{
+  /* #NAV-ALTURA: sube/baja el menú */
+  margin-top: 35px;          /* ← pon 0-20 si lo quieres MÁS ARRIBA todavía */
+  padding: 0 0 22px;
+}
+
+.navBox{
+  background: rgba(255,255,255,0.88);
+  border: 1px solid #c44;    /* #NAV-BORDE */
+  border-radius: 10px;
+  display:flex;
+  align-items:center;
+  justify-content: space-around;
+  padding: 16px 18px;
+  gap: 14px;
+  max-width: 980px;          /* #NAV-ANCHO */
+  margin: 0 auto;
+}
+
+.navLink{
+  color: #c44;               /* #NAV-TEXTO */
+  font-weight: 700;
+  padding: 6px 10px;
+}
+.navSep{
+  color: #444;
+  font-weight: 900;
+  opacity: 0.7;
+}
+
+/* ========================= */
+/* #MAIN GRID                */
+/* ========================= */
+.mainGrid{
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap: 18px;
+  padding: 18px 0;
+}
+
+/* ========================= */
+/* #CARDS (COLORES + GRANDE) */
+/* ========================= */
+.cardsGrid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  border: 2px solid transparent;
+  min-height: 260px;
+  display:flex;
+  flex-direction: column;
+}
+
+/* #BORDES POR COLOR */
+.card-rojo { border-color: #e74c3c; }
+.card-verde { border-color: #2e8b6d; }
+.card-morado { border-color: #7b68aa; }
+
+/* #TAG */
+.cardTag{
+  font-size:12px;
+  font-weight:700;
+  padding:10px 14px;
+  border-bottom:1px solid #eee;
+  letter-spacing:1px;
+}
+
+/* #TITULO GRANDE */
+.cardTitleBig{
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  padding: 16px;
+  margin: 0;
+}
+
+/* #TEXTO POR COLOR */
+.card-rojo .cardTag,
+.card-rojo .cardTitleBig { color: #e74c3c; }
+
+.card-verde .cardTag,
+.card-verde .cardTitleBig { color: #2e8b6d; }
+
+.card-morado .cardTag,
+.card-morado .cardTitleBig { color: #7b68aa; }
+
+/* #IMAGEN ABAJO */
+.cardImg{
+  margin-top:auto;
+  height:160px;
+  background-size: cover;
+  background-position:center;
+}
+
+/* ========================= */
+/* #SIDEBAR                  */
+/* ========================= */
+.sidebar{ display:flex; flex-direction: column; gap: 14px; }
+
+.box{
+  background:#fff;
+  border:1px solid #e9e9e9;
+  border-radius:10px;
+  padding:12px;
+}
+.boxTitle{ margin:0 0 10px; letter-spacing: 1px; font-weight: 700; }
+
+.label{ font-weight:700; font-size:12px; margin: 10px 0 6px; }
+.muted{ color:#555; }
+
+/* SIDEBAR – Biblioteca e iPasen */
+.sidebarImgBox{
+  width: 100%;
+  height: 140px;          /* MISMA altura para las dos */
+  padding: 8px;           /* aire interior como el original */
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebarImgTag{
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;    /* 🔴 CLAVE: NO RECORTA */
+  display: block;
+}
+
+/* SOLO iPASEN → recorte tipo banner */
+.box:last-of-type .sidebarImgTag{
+  object-fit: cover;          /* recorta imagen grande */
+}
+
+/* #SOCIAL */
+.socialRow{ display:flex; gap: 10px; margin-top: 10px; }
+.social{
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display:grid;
+  place-items:center;
+  background:#ddd;
+  font-weight:700;
+}
+
+/* ========================= */
+/* #FOOTER                   */
+/* ========================= */
+.footer{ background:#1f1f1f; color:#eee; margin-top: 30px; }
+.footerGrid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; padding:22px 0; }
+.footerTitle{ margin:0 0 10px; letter-spacing:2px; }
+.footerLinks{ margin:0; padding-left:18px; }
+.footerLinks li{ margin:8px 0; }
+.calendarMock{ color:#ddd; line-height:1.9; font-family: monospace; }
+
+.footerBottom{ background:#151515; border-top:1px solid #333; }
+.bottomNav{ display:flex; gap:18px; padding:14px 0; flex-wrap: wrap; font-weight:700; }
+
+/* ========================= */
+/* #RESPONSIVE               */
+/* ========================= */
+@media (max-width: 980px){
+  .mainGrid{ grid-template-columns: 1fr; }
+  .cardsGrid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px){
+  .cardsGrid{ grid-template-columns: 1fr; }
+  .footerGrid{ grid-template-columns: 1fr; }
+  .navSep{ display:none; }
+}
+
